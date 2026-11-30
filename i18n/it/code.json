@@ -1118,6 +1118,78 @@
   "pageMarkdown.content": {
     "message": "Contenuto Markdown"
   },
+  "docReader.play": {
+    "message": "Leggi ad alta voce"
+  },
+  "docReader.pause": {
+    "message": "Pausa"
+  },
+  "docReader.resume": {
+    "message": "Riprendi lettura"
+  },
+  "docReader.restart": {
+    "message": "Leggi dall’inizio"
+  },
+  "docReader.rate": {
+    "message": "Velocità"
+  },
+  "docReader.chooseSection": {
+    "message": "Scegli una sezione"
+  },
+  "docReader.fromSection": {
+    "message": "Leggi dalla sezione"
+  },
+  "docReader.fromSelection": {
+    "message": "Leggi dalla selezione"
+  },
+  "docReader.done": {
+    "message": "Lettura completata"
+  },
+  "docReader.unsupported": {
+    "message": "Questo browser non supporta la lettura ad alta voce."
+  },
+  "docReader.voiceMissing": {
+    "message": "Il browser non dispone di una voce locale per la lingua di questo documento."
+  },
+  "docReader.speechError": {
+    "message": "La riproduzione si è interrotta. Puoi riprendere dalla posizione attuale."
+  },
+  "docReader.selectionError": {
+    "message": "Seleziona un testo del documento che possa essere letto ad alta voce."
+  },
+  "docReader.empty": {
+    "message": "Questo documento non contiene testo da leggere ad alta voce."
+  },
+  "docReader.local.title": {
+    "message": "Lettore di documenti locali"
+  },
+  "docReader.local.open": {
+    "message": "Apri cartella locale"
+  },
+  "docReader.local.search": {
+    "message": "Cerca percorsi dei file"
+  },
+  "docReader.local.recent": {
+    "message": "Cartelle recenti"
+  },
+  "docReader.local.noMatch": {
+    "message": "Nessun file corrispondente."
+  },
+  "docReader.local.loading": {
+    "message": "Apertura del documento…"
+  },
+  "docReader.local.emptyFolder": {
+    "message": "Questa cartella non contiene file Markdown o MDX."
+  },
+  "docReader.local.differentFolder": {
+    "message": "La cartella selezionata ha un nome diverso. Scegli la cartella originale o apri questa come nuova cartella."
+  },
+  "docReader.local.unsupported": {
+    "message": "Questo browser non supporta l’apertura di cartelle locali."
+  },
+  "docReader.local.readFailed": {
+    "message": "Impossibile aprire il documento. Controlla la formattazione Markdown o MDX."
+  },
   "translationNotice.label": {
     "message": "Stato della traduzione"
   },

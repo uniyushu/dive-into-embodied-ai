@@ -1118,6 +1118,78 @@
   "pageMarkdown.content": {
     "message": "Markdown content"
   },
+  "docReader.play": {
+    "message": "Read aloud"
+  },
+  "docReader.pause": {
+    "message": "Pause"
+  },
+  "docReader.resume": {
+    "message": "Resume reading"
+  },
+  "docReader.restart": {
+    "message": "Read from the beginning"
+  },
+  "docReader.rate": {
+    "message": "Speed"
+  },
+  "docReader.chooseSection": {
+    "message": "Choose a section"
+  },
+  "docReader.fromSection": {
+    "message": "Read from section"
+  },
+  "docReader.fromSelection": {
+    "message": "Read from selection"
+  },
+  "docReader.done": {
+    "message": "Reading complete"
+  },
+  "docReader.unsupported": {
+    "message": "This browser does not support reading aloud."
+  },
+  "docReader.voiceMissing": {
+    "message": "The browser has no local voice for this document’s language."
+  },
+  "docReader.speechError": {
+    "message": "Playback stopped. You can resume from the current position."
+  },
+  "docReader.selectionError": {
+    "message": "Select text from the document that can be read aloud."
+  },
+  "docReader.empty": {
+    "message": "This document has no text to read aloud."
+  },
+  "docReader.local.title": {
+    "message": "Local document reader"
+  },
+  "docReader.local.open": {
+    "message": "Open local folder"
+  },
+  "docReader.local.search": {
+    "message": "Search file paths"
+  },
+  "docReader.local.recent": {
+    "message": "Recent folders"
+  },
+  "docReader.local.noMatch": {
+    "message": "No matching files."
+  },
+  "docReader.local.loading": {
+    "message": "Opening document…"
+  },
+  "docReader.local.emptyFolder": {
+    "message": "This folder contains no Markdown or MDX files."
+  },
+  "docReader.local.differentFolder": {
+    "message": "The selected folder has a different name. Choose the original folder or open this one as a new folder."
+  },
+  "docReader.local.unsupported": {
+    "message": "This browser does not support opening local folders."
+  },
+  "docReader.local.readFailed": {
+    "message": "Unable to open this document. Check its Markdown or MDX formatting."
+  },
   "translationNotice.label": {
     "message": "Translation status"
   },

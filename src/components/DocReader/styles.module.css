@@ -1,0 +1,103 @@
+.player {
+  display: grid;
+  gap: 0.55rem;
+  margin-block: 0.5rem 1.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+}
+
+.controls,
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.player select,
+.library input {
+  min-height: 2rem;
+  min-width: 0;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+}
+
+.sectionSelect {
+  max-width: min(100%, 23rem);
+}
+
+.status {
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.875rem;
+}
+
+.status:empty {
+  display: none;
+}
+
+.library {
+  display: grid;
+  grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  padding-block: 1.5rem 3rem;
+}
+
+.files {
+  min-width: 0;
+}
+
+.folderMenu,
+.fileList {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fileList {
+  max-height: min(55vh, 28rem);
+  overflow: auto;
+}
+
+.pathButton {
+  width: 100%;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--ifm-global-radius);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.pathButton:hover,
+.pathButton[aria-current="page"] {
+  border-color: var(--ifm-color-emphasis-300);
+  background: var(--ifm-color-emphasis-100);
+}
+
+.library :is(button, select, input, a):focus-visible,
+.player :is(button, select, a):focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .library {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fileList {
+    max-height: 14rem;
+  }
+}
