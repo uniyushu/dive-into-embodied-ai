@@ -25,7 +25,7 @@ The README, homepage and navigation, introduction (including interactive demos a
 </p>
 
 > [!TIP]
-> **📖 Read online: [Open the course →](https://datawhalechina.github.io/dive-into-embodied-ai/en/)**
+> **📖 Read online: [Open the course →](https://uniyushu.github.io/dive-into-embodied-ai/en/docs/introduction/intro)**
 
 ## 🎯 About this project
 
@@ -35,9 +35,9 @@ An open-source course taking you from beginner concepts to real engineering in e
 
 Embodied AI spans many disciplines—**you do not need to finish all the theory before building**. Follow three practical steps:
 
-1. **Build a learning map first**: skim the [Introduction](i18n/en/docusaurus-plugin-content-docs/current/introduction/intro.md) to grasp core concepts, robot skills, platforms, and how the technology stack fits together (or jump straight into [Simulation](https://datawhalechina.github.io/dive-into-embodied-ai/en/simulation) in your browser).
-2. **Study foundations with concrete questions**: pick an area that interests you and explore the matching chapters in [Foundations](https://datawhalechina.github.io/dive-into-embodied-ai/en/foundations) on demand.
-3. **Solve real problems through projects**: run a full loop in [Projects](https://datawhalechina.github.io/dive-into-embodied-ai/en/practices)—reproducing, tuning, and debugging in simulation or on real hardware.
+1. **Build a learning map first**: skim the [Introduction](i18n/en/docusaurus-plugin-content-docs/current/introduction/intro.md) to grasp core concepts, robot skills, platforms, and how the technology stack fits together (or jump straight into [Simulation](https://uniyushu.github.io/dive-into-embodied-ai/en/simulation) in your browser).
+2. **Study foundations with concrete questions**: pick an area that interests you and explore the matching chapters in [Foundations](https://uniyushu.github.io/dive-into-embodied-ai/en/foundations) on demand.
+3. **Solve real problems through projects**: run a full loop in [Projects](https://uniyushu.github.io/dive-into-embodied-ai/en/practices)—reproducing, tuning, and debugging in simulation or on real hardware.
 
 ## 🎬 Featured project demos
 
@@ -102,7 +102,7 @@ Embodied AI spans many disciplines—**you do not need to finish all the theory 
   </tr>
 </table>
 
-> Browse more quadruped, biped, arm, and AMD ROCm tutorials in **[Projects →](https://datawhalechina.github.io/dive-into-embodied-ai/en/practices)**, or try 7 live robots—Unitree Go2, Unitree G1 / H1 / H1-2 humanoids, Pupper v3, MicroDuck, and Quaddle—with push recovery right in your browser in **[Simulation →](https://datawhalechina.github.io/dive-into-embodied-ai/en/simulation)**.
+> Browse more quadruped, biped, arm, and AMD ROCm tutorials in **[Projects →](https://uniyushu.github.io/dive-into-embodied-ai/en/practices)**, or try 7 live robots—Unitree Go2, Unitree G1 / H1 / H1-2 humanoids, Pupper v3, MicroDuck, and Quaddle—with push recovery right in your browser in **[Simulation →](https://uniyushu.github.io/dive-into-embodied-ai/en/simulation)**.
 
 <a id="course-outline"></a>
 
@@ -112,10 +112,10 @@ The course is organized around four top-level website sections (use the web vers
 
 | Section | When to use it | What it covers | Links |
 | :--- | :--- | :--- | :--- |
-| **🧭 Introduction** | Start here for the big picture | Concepts, history, skills, platforms, challenges, technology stack, career roles, and curated resources | [Read online](https://datawhalechina.github.io/dive-into-embodied-ai/en/docs/introduction/intro) · [Repo index](i18n/en/docusaurus-plugin-content-docs/current/introduction/intro.md) |
-| **📐 Foundations** | Look up principles as questions arise | Brain (RL / VLA / World Models), Cerebellum (controllers / planning), Sensing (VLM / perception / calibration), Engineering (simulation / ROS 2 / hardware / CAN &amp; MCU) | [Foundations hub](https://datawhalechina.github.io/dive-into-embodied-ai/en/foundations) · [Skill tree](docs/foundations/intro.md) |
-| **🛠️ Projects** | Run code and solve concrete tasks | **Unitree G1 humanoid RL**, quadrupeds (CS123 / Go2 MJX / Quaddle), bipeds &amp; wheel-legged (MicroDuck / Flamingo), **mobile manipulation (SLAM / Nav2 / VLN)**, arms &amp; VLA, SO-101 hardware, and AMD ROCm | [Projects hub](https://datawhalechina.github.io/dive-into-embodied-ai/en/practices) · [Overview](i18n/en/docusaurus-plugin-content-docs/current/practices/intro.md) |
-| **🎮 Simulation** | Try robots with zero setup | Go2, G1 / H1 / H1-2 humanoids, Pupper v3 &amp; MicroDuck learned policies with push recovery, plus Quaddle reference (see [model guide](simulation/README.en.md)) | [Launch in browser](https://datawhalechina.github.io/dive-into-embodied-ai/en/simulation) |
+| **🧭 Introduction** | Start here for the big picture | Concepts, history, skills, platforms, challenges, technology stack, career roles, and curated resources | [Read online](https://uniyushu.github.io/dive-into-embodied-ai/en/docs/introduction/intro) · [Repo index](i18n/en/docusaurus-plugin-content-docs/current/introduction/intro.md) |
+| **📐 Foundations** | Look up principles as questions arise | Brain (RL / VLA / World Models), Cerebellum (controllers / planning), Sensing (VLM / perception / calibration), Engineering (simulation / ROS 2 / hardware / CAN &amp; MCU) | [Foundations hub](https://uniyushu.github.io/dive-into-embodied-ai/en/foundations) · [Skill tree](docs/foundations/intro.md) |
+| **🛠️ Projects** | Run code and solve concrete tasks | **Unitree G1 humanoid RL**, quadrupeds (CS123 / Go2 MJX / Quaddle), bipeds &amp; wheel-legged (MicroDuck / Flamingo), **mobile manipulation (SLAM / Nav2 / VLN)**, arms &amp; VLA, SO-101 hardware, and AMD ROCm | [Projects hub](https://uniyushu.github.io/dive-into-embodied-ai/en/practices) · [Overview](i18n/en/docusaurus-plugin-content-docs/current/practices/intro.md) |
+| **🎮 Simulation** | Try robots with zero setup | Go2, G1 / H1 / H1-2 humanoids, Pupper v3 &amp; MicroDuck learned policies with push recovery, plus Quaddle reference (see [model guide](simulation/README.en.md)) | [Launch in browser](https://uniyushu.github.io/dive-into-embodied-ai/en/simulation) |
 
 <details open>
 <summary>Quick links to key chapters &amp; all projects</summary>

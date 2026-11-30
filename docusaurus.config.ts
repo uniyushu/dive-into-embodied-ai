@@ -17,11 +17,11 @@ const config: Config = {
   tagline: '动手学具身智能',
   favicon: 'img/favicon.svg',
 
-  url: 'https://datawhalechina.github.io',
+  url: 'https://uniyushu.github.io',
   baseUrl,
   trailingSlash: false,
 
-  organizationName: 'datawhalechina',
+  organizationName: 'uniyushu',
   projectName: 'dive-into-embodied-ai',
 
   onBrokenLinks: 'throw',

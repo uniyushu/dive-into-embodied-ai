@@ -24,7 +24,7 @@
 </p>
 
 > [!TIP]
-> **📖 在线阅读：[点击进入完整教程 →](https://datawhalechina.github.io/dive-into-embodied-ai/)**
+> **📖 在线阅读：[点击进入完整教程 →](https://uniyushu.github.io/dive-into-embodied-ai/docs/introduction/intro)**
 
 <a id="项目定位"></a>
 
@@ -38,9 +38,9 @@
 
 具身智能跨学科、模块多，**不必等所有理论都学完再动手**，建议按下面三步循序推进：
 
-1. **先建学习地图**：快速浏览 [具身导论](docs/introduction/intro.md)，先摸清核心概念、常见技能、载体形态与技术栈分工，建立起全局视野（也可以先到 [在线仿真](https://datawhalechina.github.io/dive-into-embodied-ai/simulation) 直接动手体验）。
-2. **带着问题补理论**：从最感兴趣的方向切入，带着具体问题进入 [理论基础](https://datawhalechina.github.io/dive-into-embodied-ai/foundations) 查漏补缺，需要什么学什么。
-3. **用实战解决真问题**：选一个 [项目实战](https://datawhalechina.github.io/dive-into-embodied-ai/practices) 在仿真或真机中跑通闭环，在复现、调参与排错中真正解决实际问题。
+1. **先建学习地图**：快速浏览 [具身导论](docs/introduction/intro.md)，先摸清核心概念、常见技能、载体形态与技术栈分工，建立起全局视野（也可以先到 [在线仿真](https://uniyushu.github.io/dive-into-embodied-ai/simulation) 直接动手体验）。
+2. **带着问题补理论**：从最感兴趣的方向切入，带着具体问题进入 [理论基础](https://uniyushu.github.io/dive-into-embodied-ai/foundations) 查漏补缺，需要什么学什么。
+3. **用实战解决真问题**：选一个 [项目实战](https://uniyushu.github.io/dive-into-embodied-ai/practices) 在仿真或真机中跑通闭环，在复现、调参与排错中真正解决实际问题。
 
 <a id="精选实战-demo"></a>
 
@@ -107,7 +107,7 @@
   </tr>
 </table>
 
-> 更多四足、双足、机械臂与 AMD ROCm 实战请浏览 **[项目实战目录 →](https://datawhalechina.github.io/dive-into-embodied-ai/practices)**；无需配置环境即可在 **[在线仿真 →](https://datawhalechina.github.io/dive-into-embodied-ai/simulation)** 试玩 Unitree Go2、Unitree G1 / H1 / H1-2 人形、Pupper v3、MicroDuck 与 Quaddle（7 款机器人），并体验实时外力推撞恢复。
+> 更多四足、双足、机械臂与 AMD ROCm 实战请浏览 **[项目实战目录 →](https://uniyushu.github.io/dive-into-embodied-ai/practices)**；无需配置环境即可在 **[在线仿真 →](https://uniyushu.github.io/dive-into-embodied-ai/simulation)** 试玩 Unitree Go2、Unitree G1 / H1 / H1-2 人形、Pupper v3、MicroDuck 与 Quaddle（7 款机器人），并体验实时外力推撞恢复。
 
 <a id="内容大纲"></a>
 
@@ -117,10 +117,10 @@
 
 | 栏目 | 适合什么时候看 | 核心内容 | 入口 |
 | :--- | :--- | :--- | :--- |
-| **🧭 具身导论** | 刚入门，先建全局地图 | 什么是具身智能、发展脉络、技能与载体、核心挑战、技术栈、就业岗位与领域资源 | [开始阅读](https://datawhalechina.github.io/dive-into-embodied-ai/docs/introduction/intro) · [本地目录](docs/introduction/intro.md) |
-| **📐 理论基础** | 带着问题查原理、补底座 | 大脑（RL / VLA / World-Model）、小脑（控制器 / 运动规划）、感官（VLM / 定位触觉 / 标定）、工程（仿真 / ROS 2 / 机械结构 / CAN & MCU） | [理论目录](https://datawhalechina.github.io/dive-into-embodied-ai/foundations) · [技能树](docs/foundations/intro.md) |
-| **🛠️ 项目实战** | 跑通代码、解决真实问题 | **Unitree G1 人形运控**、四足（CS123 / Go2 MJX / Quaddle）、双足与轮腿（MicroDuck / Flamingo）、**移动操作（SLAM / Nav2 / VLN）**、机械臂与 VLA、SO-101 真机与 AMD ROCm 专区 | [项目目录](https://datawhalechina.github.io/dive-into-embodied-ai/practices) · [实战总览](docs/practices/intro.md) |
-| **🎮 在线仿真** | 零配置直接上手体验 | Go2 / G1・H1・H1-2 人形 / Pupper v3 / MicroDuck 强化学习行走与外力推撞测试、Quaddle 步态对照（见 [模型库说明](simulation/README.md)） | [立即体验](https://datawhalechina.github.io/dive-into-embodied-ai/simulation) |
+| **🧭 具身导论** | 刚入门，先建全局地图 | 什么是具身智能、发展脉络、技能与载体、核心挑战、技术栈、就业岗位与领域资源 | [开始阅读](https://uniyushu.github.io/dive-into-embodied-ai/docs/introduction/intro) · [本地目录](docs/introduction/intro.md) |
+| **📐 理论基础** | 带着问题查原理、补底座 | 大脑（RL / VLA / World-Model）、小脑（控制器 / 运动规划）、感官（VLM / 定位触觉 / 标定）、工程（仿真 / ROS 2 / 机械结构 / CAN & MCU） | [理论目录](https://uniyushu.github.io/dive-into-embodied-ai/foundations) · [技能树](docs/foundations/intro.md) |
+| **🛠️ 项目实战** | 跑通代码、解决真实问题 | **Unitree G1 人形运控**、四足（CS123 / Go2 MJX / Quaddle）、双足与轮腿（MicroDuck / Flamingo）、**移动操作（SLAM / Nav2 / VLN）**、机械臂与 VLA、SO-101 真机与 AMD ROCm 专区 | [项目目录](https://uniyushu.github.io/dive-into-embodied-ai/practices) · [实战总览](docs/practices/intro.md) |
+| **🎮 在线仿真** | 零配置直接上手体验 | Go2 / G1・H1・H1-2 人形 / Pupper v3 / MicroDuck 强化学习行走与外力推撞测试、Quaddle 步态对照（见 [模型库说明](simulation/README.md)） | [立即体验](https://uniyushu.github.io/dive-into-embodied-ai/simulation) |
 
 <details open>
 <summary>重点章节与全量实战直达链接</summary>

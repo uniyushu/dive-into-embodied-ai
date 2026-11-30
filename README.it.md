@@ -23,7 +23,7 @@ README, home e navigazione, introduzione con demo e risorse, mappa di apprendime
 </p>
 
 > [!TIP]
-> **📖 [Apri il corso in italiano →](https://datawhalechina.github.io/dive-into-embodied-ai/it/)**
+> **📖 [Apri il corso in italiano →](https://uniyushu.github.io/dive-into-embodied-ai/it/docs/introduction/intro)**
 
 ## 🎯 Il progetto
 
@@ -33,9 +33,9 @@ Un corso aperto per accompagnare dallo studio introduttivo all'ingegneria applic
 
 L'IA incarnata unisce molte discipline: **non serve completare tutta la teoria prima di iniziare**. Segui tre passi pratici:
 
-1. **Costruisci una mappa**: scorri rapidamente l'[Introduzione](i18n/it/docusaurus-plugin-content-docs/current/introduction/intro.md) per capire concetti, abilità, piattaforme e tecnologie (oppure prova subito la [Simulazione](https://datawhalechina.github.io/dive-into-embodied-ai/it/simulation) nel browser).
-2. **Approfondisci la teoria con domande mirate**: parti dall'area che ti interessa e consulta i [Fondamenti](https://datawhalechina.github.io/dive-into-embodied-ai/it/foundations) quando serve.
-3. **Risolvi problemi reali con i progetti**: completa un percorso nei [Progetti](https://datawhalechina.github.io/dive-into-embodied-ai/it/practices) tra simulazione e hardware, imparando tramite riproduzione, taratura e debug.
+1. **Costruisci una mappa**: scorri rapidamente l'[Introduzione](i18n/it/docusaurus-plugin-content-docs/current/introduction/intro.md) per capire concetti, abilità, piattaforme e tecnologie (oppure prova subito la [Simulazione](https://uniyushu.github.io/dive-into-embodied-ai/it/simulation) nel browser).
+2. **Approfondisci la teoria con domande mirate**: parti dall'area che ti interessa e consulta i [Fondamenti](https://uniyushu.github.io/dive-into-embodied-ai/it/foundations) quando serve.
+3. **Risolvi problemi reali con i progetti**: completa un percorso nei [Progetti](https://uniyushu.github.io/dive-into-embodied-ai/it/practices) tra simulazione e hardware, imparando tramite riproduzione, taratura e debug.
 
 ## 🎬 Demo in evidenza
 
@@ -100,7 +100,7 @@ L'IA incarnata unisce molte discipline: **non serve completare tutta la teoria p
   </tr>
 </table>
 
-> Scopri altri progetti su quadrupedi, bipedi, bracci e AMD ROCm nei **[Progetti →](https://datawhalechina.github.io/dive-into-embodied-ai/it/practices)**, oppure prova 7 robot live—Unitree Go2, umanoidi Unitree G1 / H1 / H1-2, Pupper v3, MicroDuck e Quaddle—con test di spinta nel browser nella **[Simulazione →](https://datawhalechina.github.io/dive-into-embodied-ai/it/simulation)**.
+> Scopri altri progetti su quadrupedi, bipedi, bracci e AMD ROCm nei **[Progetti →](https://uniyushu.github.io/dive-into-embodied-ai/it/practices)**, oppure prova 7 robot live—Unitree Go2, umanoidi Unitree G1 / H1 / H1-2, Pupper v3, MicroDuck e Quaddle—con test di spinta nel browser nella **[Simulazione →](https://uniyushu.github.io/dive-into-embodied-ai/it/simulation)**.
 
 <a id="course-outline"></a>
 
@@ -110,10 +110,10 @@ Il corso è organizzato nelle quattro sezioni principali del sito (usa la versio
 
 | Sezione | Quando usarla | Contenuti principali | Link |
 | :--- | :--- | :--- | :--- |
-| **🧭 Introduzione** | All'inizio, per la visione d'insieme | Concetti, storia, abilità, piattaforme, sfide, tecnologie, profili professionali e risorse | [Leggi online](https://datawhalechina.github.io/dive-into-embodied-ai/it/docs/introduction/intro) · [Indice repo](i18n/it/docusaurus-plugin-content-docs/current/introduction/intro.md) |
-| **📐 Fondamenti** | Per chiarire i principi quando serve | Cervello (RL / VLA / modelli del mondo), Cervelletto (controllo / pianificazione), Percezione (VLM / tatto / calibrazione), Ingegneria (simulazione / ROS 2 / meccanica / CAN &amp; MCU) | [Hub fondamenti](https://datawhalechina.github.io/dive-into-embodied-ai/it/foundations) · [Mappa](docs/foundations/intro.md) |
-| **🛠️ Progetti** | Per eseguire codice e risolvere compiti reali | **Unitree G1 umanoide RL**, quadrupedi (CS123 / Go2 MJX / Quaddle), bipedi e ruote-zampe (MicroDuck / Flamingo), **manipolazione mobile (SLAM / Nav2 / VLN)**, bracci e VLA, SO-101 reale e sezione AMD ROCm | [Hub progetti](https://datawhalechina.github.io/dive-into-embodied-ai/it/practices) · [Panoramica](i18n/it/docusaurus-plugin-content-docs/current/practices/intro.md) |
-| **🎮 Simulazione** | Per provare subito senza configurazione | Politiche apprese Go2, umanoidi G1 / H1 / H1-2, Pupper v3 e MicroDuck con test di spinta, più riferimento Quaddle (vedi [guida modelli](simulation/README.it.md)) | [Apri nel browser](https://datawhalechina.github.io/dive-into-embodied-ai/it/simulation) |
+| **🧭 Introduzione** | All'inizio, per la visione d'insieme | Concetti, storia, abilità, piattaforme, sfide, tecnologie, profili professionali e risorse | [Leggi online](https://uniyushu.github.io/dive-into-embodied-ai/it/docs/introduction/intro) · [Indice repo](i18n/it/docusaurus-plugin-content-docs/current/introduction/intro.md) |
+| **📐 Fondamenti** | Per chiarire i principi quando serve | Cervello (RL / VLA / modelli del mondo), Cervelletto (controllo / pianificazione), Percezione (VLM / tatto / calibrazione), Ingegneria (simulazione / ROS 2 / meccanica / CAN &amp; MCU) | [Hub fondamenti](https://uniyushu.github.io/dive-into-embodied-ai/it/foundations) · [Mappa](docs/foundations/intro.md) |
+| **🛠️ Progetti** | Per eseguire codice e risolvere compiti reali | **Unitree G1 umanoide RL**, quadrupedi (CS123 / Go2 MJX / Quaddle), bipedi e ruote-zampe (MicroDuck / Flamingo), **manipolazione mobile (SLAM / Nav2 / VLN)**, bracci e VLA, SO-101 reale e sezione AMD ROCm | [Hub progetti](https://uniyushu.github.io/dive-into-embodied-ai/it/practices) · [Panoramica](i18n/it/docusaurus-plugin-content-docs/current/practices/intro.md) |
+| **🎮 Simulazione** | Per provare subito senza configurazione | Politiche apprese Go2, umanoidi G1 / H1 / H1-2, Pupper v3 e MicroDuck con test di spinta, più riferimento Quaddle (vedi [guida modelli](simulation/README.it.md)) | [Apri nel browser](https://uniyushu.github.io/dive-into-embodied-ai/it/simulation) |
 
 <details open>
 <summary>Collegamenti rapidi ai capitoli e a tutti i progetti</summary>
