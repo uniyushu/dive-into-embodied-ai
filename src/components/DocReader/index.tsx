@@ -1,9 +1,9 @@
 import React, {useEffect, useRef, useState} from 'react';
 import type {ReactNode, RefObject} from 'react';
 import {translate} from '@docusaurus/Translate';
-import {bookmarkAt, localVoice, readDocument, restorePosition, selectionPosition} from './document';
+import {bookmarkAt, localVoices, readDocument, restorePosition, selectionPosition, voiceId} from './document';
 import type {DocumentText, Position} from './document';
-import {rates, readBookmark, readRate, save, saveBookmark} from './storage';
+import {load, rates, readBookmark, readRate, save, saveBookmark} from './storage';
 import styles from './styles.module.css';
 
 type Phase = 'idle' | 'playing' | 'paused' | 'done';
@@ -27,10 +27,14 @@ function issueLabel(issue: Issue) {
 
 export default function DocReader({content, documentKey, language, extra}: Props) {
   const formula = language.toLowerCase().startsWith('zh') ? '公式' : 'formula';
+  const primaryLanguage = language.toLowerCase().split(/[-_]/)[0];
+  const voicePreference = `voice:${primaryLanguage === 'cmn' ? 'zh' : primaryLanguage}`;
   const [sections, setSections] = useState<DocumentText['sections']>([]);
   const [section, setSection] = useState('');
   const [hasSelection, setHasSelection] = useState(false);
   const [rate, setRate] = useState(1);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [voiceChoice, setVoiceChoice] = useState('');
   const [phase, setPhase] = useState<Phase>('idle');
   const [issue, setIssue] = useState<Issue>();
   const [ready, setReady] = useState(false);
@@ -38,6 +42,20 @@ export default function DocReader({content, documentKey, language, extra}: Props
   const utterance = useRef<SpeechSynthesisUtterance | undefined>(undefined);
   const run = useRef(0);
   const playbackRate = useRef(1);
+  const playbackVoice = useRef<SpeechSynthesisVoice | undefined>(undefined);
+
+  function selectVoice(available: SpeechSynthesisVoice[], preferred: string) {
+    const selected = available.find(voice => voiceId(voice) === preferred);
+    playbackVoice.current = selected ?? available[0];
+    setVoiceChoice(selected ? preferred : '');
+    return playbackVoice.current;
+  }
+
+  function refreshVoiceOptions(engine: SpeechSynthesis) {
+    const available = localVoices(engine.getVoices(), language);
+    setVoices(available);
+    return selectVoice(available, load<string>(voicePreference) ?? '');
+  }
 
   function cancelPlayback() {
     run.current++;
@@ -63,9 +81,13 @@ export default function DocReader({content, documentKey, language, extra}: Props
     setPhase(bookmark ? (restorePosition(book, bookmark).done ? 'done' : 'paused') : 'idle');
     const supported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
     const refreshVoices = () => {
-      if (!supported) setIssue('unsupported');
-      else if (!book.sentences.length) setIssue('empty');
-      else if (!localVoice(window.speechSynthesis.getVoices(), language)) setIssue('voice');
+      if (!supported) {
+        setIssue('unsupported');
+        return;
+      }
+      const voice = refreshVoiceOptions(window.speechSynthesis);
+      if (!book.sentences.length) setIssue('empty');
+      else if (!voice) setIssue('voice');
       else setIssue(previous => previous === 'voice' ? undefined : previous);
     };
     refreshVoices();
@@ -105,7 +127,7 @@ export default function DocReader({content, documentKey, language, extra}: Props
       window.removeEventListener('pagehide', pageHide);
       if (supported) window.speechSynthesis.removeEventListener('voiceschanged', refreshVoices);
     };
-  }, [content, documentKey, formula, language]);
+  }, [content, documentKey, formula, language, voicePreference]);
 
   function start(from: 'saved' | 'beginning' | 'selection' | 'section') {
     const root = content.current;
@@ -133,19 +155,25 @@ export default function DocReader({content, documentKey, language, extra}: Props
     }
 
     const engine = window.speechSynthesis;
-    const voice = localVoice(engine.getVoices(), language);
     cancelPlayback();
-    setIssue(voice ? undefined : 'voice');
-    if (!voice) {
+    if (!playbackVoice.current && !refreshVoiceOptions(engine)) {
+      setIssue('voice');
       if (phase === 'playing') setPhase('paused');
       return;
     }
+    setIssue(undefined);
     const token = run.current;
     setPhase('playing');
 
     function speak(index: number, offset = 0) {
       const sentence = book.sentences[index];
       saveBookmark(documentKey, bookmarkAt(book, index, offset));
+      const voice = playbackVoice.current;
+      if (!voice) {
+        setPhase('paused');
+        setIssue('voice');
+        return;
+      }
       const speech = new SpeechSynthesisUtterance(sentence.text.slice(offset).trimStart());
       speech.voice = voice;
       speech.lang = voice.lang;
@@ -182,6 +210,11 @@ export default function DocReader({content, documentKey, language, extra}: Props
     save('rate', value);
   }
 
+  function changeVoice(preferred: string) {
+    save(voicePreference, preferred);
+    selectVoice(voices, preferred);
+  }
+
   const play = translate({id: 'docReader.play', message: '朗读'});
   const pauseLabel = translate({id: 'docReader.pause', message: '暂停'});
   const resume = translate({id: 'docReader.resume', message: '续读'});
@@ -203,6 +236,15 @@ export default function DocReader({content, documentKey, language, extra}: Props
             {rates.map(speed => <option key={speed} value={speed}>{speed}×</option>)}
           </select>
         </label>
+        {!!voices.length && (
+          <label className={styles.field}>
+            {translate({id: 'docReader.voice', message: '音色'})}
+            <select className={styles.voiceSelect} value={voiceChoice} onChange={event => changeVoice(event.currentTarget.value)}>
+              <option value="">{translate({id: 'docReader.voiceAutomatic', message: '自动（{voice}）'}, {voice: voices[0].name})}</option>
+              {voices.map(voice => <option key={voiceId(voice)} value={voiceId(voice)}>{voice.name}</option>)}
+            </select>
+          </label>
+        )}
         {extra}
       </div>
       <div className={styles.controls}>

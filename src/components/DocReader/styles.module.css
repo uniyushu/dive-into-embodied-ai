@@ -28,6 +28,14 @@
   font: inherit;
 }
 
+.field {
+  min-width: 0;
+}
+
+.voiceSelect {
+  max-width: min(100%, 18rem);
+}
+
 .sectionSelect {
   max-width: min(100%, 23rem);
 }

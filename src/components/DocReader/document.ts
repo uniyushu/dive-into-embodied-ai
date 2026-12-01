@@ -158,13 +158,45 @@ export function restorePosition(document: DocumentText, bookmark: Bookmark | und
   return {index: section?.index ?? 0, offset: 0, done: false};
 }
 
-export function localVoice(voices: SpeechSynthesisVoice[], language: string) {
-  const lang = language.toLowerCase();
+function normalizeLanguage(language: string) {
+  return language.toLowerCase().replaceAll('_', '-');
+}
+
+export function voiceId(voice: SpeechSynthesisVoice) {
+  return JSON.stringify([normalizeLanguage(voice.lang), voice.voiceURI || voice.name]);
+}
+
+function voiceQuality(voice: SpeechSynthesisVoice) {
+  const description = `${voice.name} ${voice.voiceURI}`;
+  if (/\b(?:natural|neural|premium)\b|自然|神经网络|神經網絡|优质|優質/i.test(description)) return 3;
+  if (/\benhanced\b|增强|增強/i.test(description)) return 2;
+  if (/\b(?:eloquence|super-compact)\b/i.test(description)) return 0;
+  return 1;
+}
+
+export function localVoices(voices: SpeechSynthesisVoice[], language: string) {
+  const lang = normalizeLanguage(language);
   const primary = lang.split('-')[0];
-  const local = voices.filter(voice => voice.localService).map(voice => ({voice, lang: voice.lang.toLowerCase().replaceAll('_', '-')}));
-  if (primary === 'zh' || primary === 'cmn') {
-    return (local.find(voice => voice.lang === 'zh-cn') ?? local.find(voice => /^(?:cmn|zh-hans)(?:-|$)|^zh(?:-tw|-sg)?$/.test(voice.lang)))?.voice;
+  const mandarin = primary === 'zh' || primary === 'cmn';
+  const ranked = voices.filter(voice => voice.localService)
+    .map(voice => ({voice, lang: normalizeLanguage(voice.lang)}))
+    .filter(entry => mandarin
+      ? /^(?:cmn|zh-hans)(?:-|$)|^zh(?:-(?:cn|tw|sg))?$/.test(entry.lang)
+      : entry.lang.split('-')[0] === primary)
+    .map(entry => ({
+      voice: entry.voice,
+      localeMatch: mandarin ? !/-(?:tw|sg)$/.test(entry.lang) : entry.lang === lang,
+      quality: voiceQuality(entry.voice),
+      // Chrome on macOS also uses the display name as the URI for basic voices.
+      mandarinNarrator: mandarin && /^(?:ting[ -]?ting\b|婷婷)/i.test(entry.voice.name),
+    }));
+  ranked.sort((a, b) => Number(b.localeMatch) - Number(a.localeMatch) ||
+    b.quality - a.quality || Number(b.mandarinNarrator) - Number(a.mandarinNarrator) ||
+    Number(b.voice.default) - Number(a.voice.default));
+  const unique = new Map<string, SpeechSynthesisVoice>();
+  for (const {voice} of ranked) {
+    const id = voiceId(voice);
+    if (!unique.has(id)) unique.set(id, voice);
   }
-  const matching = local.filter(voice => voice.lang.split('-')[0] === primary);
-  return (matching.find(voice => voice.lang === lang) ?? matching.find(({voice}) => voice.default) ?? matching[0])?.voice;
+  return [...unique.values()];
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import domino from '@mixmark-io/domino';
-import {bookmarkAt, localVoice, readDocument, restorePosition, selectionPosition} from '../src/components/DocReader/document.ts';
+import {bookmarkAt, localVoices, readDocument, restorePosition, selectionPosition} from '../src/components/DocReader/document.ts';
 
 function model(html) {
   const window = domino.createWindow(`<article>${html}</article>`);
@@ -38,10 +38,28 @@ test('restores a bookmarked sentence after insertions, then falls back to its he
   assert.deepEqual(restorePosition(removed, bookmark), {index: 1, offset: 0, done: false});
 });
 
-test('prefers local mainland Mandarin and rejects a remote or Cantonese fallback', () => {
-  const cantonese = {lang: 'zh-HK', localService: true};
-  const remote = {lang: 'zh-CN', localService: false};
-  const mandarin = {lang: 'zh_CN', localService: true};
-  assert.equal(localVoice([cantonese, remote], 'zh-Hans'), undefined);
-  assert.equal(localVoice([cantonese, remote, mandarin], 'zh-Hans'), mandarin);
+test('ranks local Mandarin voices by locale and quality without using remote or Cantonese voices', () => {
+  const cantonese = {name: 'Sinji', lang: 'zh-HK', voiceURI: 'sinji', localService: true};
+  const remote = {name: 'Natural Mandarin', lang: 'zh-CN', voiceURI: 'remote', localService: false};
+  const basic = {name: 'Tingting', lang: 'zh_CN', voiceURI: 'com.apple.voice.compact.zh-CN.Tingting', localService: true, default: true};
+  const enhanced = {...basic, name: '婷婷（增强）', voiceURI: 'com.apple.voice.enhanced.zh-CN.Tingting', default: false};
+  const premium = {...basic, lang: 'cmn-Hans-CN', voiceURI: 'com.apple.voice.premium.zh-CN.Tingting', default: false};
+  const taiwan = {...premium, lang: 'zh-TW'};
+  assert.deepEqual(localVoices([cantonese, remote], 'zh-Hans'), []);
+  assert.deepEqual(localVoices([cantonese, remote, basic, enhanced, taiwan, premium, enhanced], 'zh-Hans'),
+    [premium, enhanced, basic, taiwan]);
+});
+
+test('preserves the requested non-Chinese locale before choosing a same-language fallback', () => {
+  const british = {name: 'Natural UK', lang: 'en-GB', voiceURI: 'british', localService: true};
+  const american = {name: 'US', lang: 'en-US', voiceURI: 'american', localService: true};
+  const italian = {name: 'Italian', lang: 'it-IT', voiceURI: 'italian', localService: true};
+  assert.deepEqual(localVoices([british, italian, american], 'en_US'), [american, british]);
+  assert.deepEqual(localVoices([british, american, italian], 'en'), [british, american]);
+});
+
+test('prefers the Mandarin narrator when Chrome exposes only basic display names', () => {
+  const eddy = {name: 'Eddy (Chinese (China mainland))', lang: 'zh-CN', voiceURI: 'Eddy (Chinese (China mainland))', localService: true, default: true};
+  const tingting = {...eddy, name: 'Tingting (Chinese (China mainland))', voiceURI: 'Tingting (Chinese (China mainland))', default: false};
+  assert.deepEqual(localVoices([eddy, tingting], 'zh-Hans'), [tingting, eddy]);
 });

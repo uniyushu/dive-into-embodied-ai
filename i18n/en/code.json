@@ -1133,6 +1133,12 @@
   "docReader.rate": {
     "message": "Speed"
   },
+  "docReader.voice": {
+    "message": "Voice"
+  },
+  "docReader.voiceAutomatic": {
+    "message": "Automatic ({voice})"
+  },
   "docReader.chooseSection": {
     "message": "Choose a section"
   },
